@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Rona Poulets">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
-<meta name="description" content="Poulets de chair à 3 500 FCFA, livrés dans toutes les zones. Commande en ligne, confirmation sur WhatsApp.">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="description" content="Poulets de chair déplumés à 3 500 FCFA (moins de 1,9 kg) et 4 000 FCFA (1,9 kg et plus), livrés dans toutes les zones. Commande en ligne, confirmation sur WhatsApp.">
 <title>Rona Poulets</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <style>
@@ -31,18 +31,19 @@
   --ok:#16794A;
   --err:#B42318;
   --overlay:rgba(12,20,16,.45);
+  --logo-bg:transparent;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0F1512;--surface:#161E19;--fg:#E7EEE9;--muted:#9AA9A0;--line:#26322B;--line-strong:#37453C;
     --accent:#5DB887;--accent-ink:#0B1A12;--accent-soft:#1B2B22;--warn:#E0A04A;--ok:#5DB887;--err:#F0867B;
-    --overlay:rgba(0,0,0,.6);color-scheme:dark;
+    --overlay:rgba(0,0,0,.6);--logo-bg:#fff;color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0F1512;--surface:#161E19;--fg:#E7EEE9;--muted:#9AA9A0;--line:#26322B;--line-strong:#37453C;
   --accent:#5DB887;--accent-ink:#0B1A12;--accent-soft:#1B2B22;--warn:#E0A04A;--ok:#5DB887;--err:#F0867B;
-  --overlay:rgba(0,0,0,.6);color-scheme:dark;
+  --overlay:rgba(0,0,0,.6);--logo-bg:#fff;color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -241,6 +242,28 @@ footer a:hover{color:var(--fg)}
 .hint{background:var(--accent-soft);border-radius:6px;padding:.6rem .8rem;font-size:.9rem}
 .offer{display:grid;gap:.8rem}
 .offer .btn{justify-self:start}
+
+.brand-logo{display:block;height:52px;width:auto;border-radius:8px;background:var(--logo-bg);padding:0 4px}
+.m-logo{display:block;height:60px;width:auto;border-radius:10px;background:#fff;padding:2px 8px}
+/* menu volet (mobile) */
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line-strong);border-radius:8px;background:transparent;color:var(--fg);cursor:pointer;align-items:center;justify-content:center;padding:0}
+.menu-drawer{position:fixed;top:0;bottom:0;left:0;width:min(88vw,400px);background:var(--bg);z-index:50;display:flex;flex-direction:column;border-right:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+#menu-overlay{z-index:45}
+.m-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:84px;padding:0 1.1rem 0 max(16px,env(safe-area-inset-left,0px));background:var(--accent);color:var(--accent-ink)}
+.m-brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:700;font-size:1.15rem;white-space:nowrap;color:inherit}
+.m-brand .brand-mark{background:var(--surface);color:var(--accent)}
+.m-close{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);color:var(--accent);font:500 1.7rem/1 var(--font);cursor:pointer}
+.m-body{flex:1;overflow-y:auto;padding:1.1rem 1rem 1rem max(16px,env(safe-area-inset-left,0px));display:grid;gap:.7rem;align-content:start}
+.m-list{display:grid;gap:.7rem}
+.m-title{margin:.7rem 0 0;font-weight:700;color:var(--accent);font-size:1.05rem}
+.m-card{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px;padding:.7rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 0 var(--line-strong);color:var(--fg);text-decoration:none;font-size:1.05rem;font-weight:500}
+.m-card:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line-strong)}
+.m-card small{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
+.m-card svg{flex:none;color:var(--muted)}
+.m-foot{padding:.8rem 1rem calc(.9rem + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);background:var(--bg)}
+.m-call{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;border-radius:14px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;font-size:1.1rem}
+@media (max-width:900px){.menu-btn{display:inline-flex;margin-left:auto}.menu-btn + .cart-btn{margin-left:0}#install{margin-left:auto}#install:not([hidden]) + .menu-btn{margin-left:0}}
+@media (min-width:901px){.menu-drawer,#menu-overlay{display:none!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -248,7 +271,7 @@ footer a:hover{color:var(--fg)}
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#accueil"><span class="brand-mark" aria-hidden="true">RP</span>Rona Poulets</a>
+    <a class="brand" href="#accueil" aria-label="Rona Poulets, accueil"><img class="brand-logo" src="logo.png" alt="Rona Poulets" width="65" height="52"></a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="#catalogue">Catalogue</a>
       <a href="#commande">Commander</a>
@@ -256,6 +279,7 @@ footer a:hover{color:var(--fg)}
       <a href="#questions">Questions</a>
     </nav>
     <button class="btn btn-outline btn-sm" id="install" type="button" hidden>Installer l'appli</button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-drawer" aria-label="Ouvrir le menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="btn btn-primary btn-sm cart-btn" id="open-cart" type="button">Commande <span class="count" id="count">0</span></button>
   </div>
 </header>
@@ -265,8 +289,8 @@ footer a:hover{color:var(--fg)}
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <span class="eyebrow">Vente de poulets de chair</span>
-          <h1>Vos poulets de chair, livrés dans toutes les zones</h1>
+          <span class="eyebrow">Vente de poulets de chair déplumés</span>
+          <h1>Vos poulets de chair déplumés, livrés dans toutes les zones</h1>
           <p class="lead">Choisissez le nombre de poulets, indiquez votre adresse et envoyez la commande directement sur WhatsApp. Nous confirmons la livraison par message.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#catalogue">Voir les poulets</a>
@@ -278,7 +302,7 @@ footer a:hover{color:var(--fg)}
         <aside class="panel" aria-label="Informations de commande">
           <h3>En bref</h3>
           <dl class="rows">
-            <div><dt>Prix</dt><dd id="hero-price">3 500 FCFA le poulet de chair</dd></div>
+            <div><dt>Prix</dt><dd id="hero-price">3 500 FCFA (moins de 1,9 kg) ou 4 000 FCFA (1,9 kg et plus)</dd></div>
             <div><dt>Livraison</dt><dd>Toutes zones</dd></div>
             <div><dt>Commande</dt><dd>Envoyée sur WhatsApp, confirmée par message</dd></div>
             <div><dt>Paiement</dt><dd>Wave ou espèces à la livraison</dd></div>
@@ -294,7 +318,7 @@ footer a:hover{color:var(--fg)}
       <div class="section-head">
         <span class="eyebrow">Catalogue</span>
         <h2>Nos poulets de chair</h2>
-        <p class="lead">Les prix sont en FCFA. Plus vous commandez, moins le poulet coûte cher. Ajoutez vos poulets, la commande se prépare dans le panneau « Commande ».</p>
+        <p class="lead">Deux prix selon le poids, en FCFA. Ajoutez vos poulets, la commande se prépare dans le panneau « Commande ».</p>
       </div>
       <div class="grid" id="grid"></div>
     </div>
@@ -331,9 +355,9 @@ footer a:hover{color:var(--fg)}
         <h2>Avant de commander</h2>
       </div>
       <div class="faq">
-        <details><summary>Y a-t-il une remise si j'achète plusieurs poulets ?</summary><p>Oui. Le prix du poulet baisse avec la quantité. Le tableau des prix est dans le catalogue, et le panier applique la remise tout seul.</p></details>
+        <details><summary>Quel poulet choisir ?</summary><p>Tous nos poulets sont vendus déplumés. Le prix dépend du poids : 3 500 FCFA pour un poulet de moins de 1,9 kg, 4 000 FCFA pour un poulet de 1,9 kg et plus.</p></details>
         <details><summary>Puis-je négocier le prix ?</summary><p>Oui. Dans votre commande, touchez « Proposer mon prix » et indiquez le total que vous proposez. Votre offre nous arrive sur WhatsApp. Rien n'est accepté tant que nous ne l'avons pas confirmé par message.</p></details>
-        <details><summary>Comment le prix final est-il confirmé ?</summary><p>Le panier affiche le total des poulets au prix du catalogue, remise de quantité comprise. Les frais de livraison éventuels sont confirmés sur WhatsApp avant la livraison.</p></details>
+        <details><summary>Comment le prix final est-il confirmé ?</summary><p>Le panier affiche le total des poulets au prix du catalogue. Les frais de livraison éventuels sont confirmés sur WhatsApp avant la livraison.</p></details>
         <details><summary>Quels moyens de paiement ?</summary><p>Vous payez soit par Wave, soit en espèces à la livraison. Le numéro Wave est le <strong>77 612 12 24</strong>, le même que notre WhatsApp. Nous confirmons la commande avant que vous payiez.</p></details>
       </div>
     </div>
@@ -365,6 +389,28 @@ footer a:hover{color:var(--fg)}
   <a href="#livraison" data-sec="livraison"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span>Livraison</span></a>
   <a href="#" id="nav-wa" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg><span>WhatsApp</span></a>
 </nav>
+<div class="overlay" id="menu-overlay" hidden></div>
+<aside class="menu-drawer" id="menu-drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="m-head">
+    <a class="m-brand" href="#accueil" data-close aria-label="Rona Poulets, accueil"><img class="m-logo" src="logo.png" alt="Rona Poulets" width="75" height="60"></a>
+    <button class="m-close" id="menu-close" type="button" aria-label="Fermer le menu">&times;</button>
+  </div>
+  <div class="m-body">
+    <a class="m-card" href="#accueil" data-close>Accueil<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <p class="m-title">Nos poulets</p>
+    <div id="menu-products" class="m-list"></div>
+    <p class="m-title">Informations</p>
+    <div class="m-list">
+      <a class="m-card" href="#commande" data-close>Comment commander<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="m-card" href="#livraison" data-close>Livraison<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="m-card" href="#questions" data-close>Questions fréquentes<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="m-card" id="menu-wa" href="#" target="_blank" rel="noopener">Nous écrire sur WhatsApp<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  <div class="m-foot">
+    <a class="m-call" id="menu-call" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span id="menu-call-text"></span></a>
+  </div>
+</aside>
 <div class="overlay" id="overlay" hidden></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
   <div class="d-head">
@@ -416,10 +462,11 @@ const { WHATSAPP, PHONE_TEXT } = window.APP_CONFIG;
 const FREE_FROM = 30000;
 
 /* Photos : indiquer le chemin du fichier, par exemple "photos/vif.jpg", pour remplacer les emplacements. */
-const PHOTOS = { hero: null, poulet: null };
+const PHOTOS = { hero: null, poulet35: "photos/poulet35.jpg", poulet40: "photos/poulet40.jpg" };
 
 let PRODUCTS = [
-  { id:"poulet", cat:"vif", name:"Poulet de chair", w:"1 poulet", price:3500, unit:"pièce", tag:"Poulet de chair", tiered:true, desc:"Poulet de chair vendu à la pièce. Le prix baisse avec la quantité, la remise s'applique à tout votre panier." }
+  { id:"poulet35", cat:"vif", name:"Poulet de chair déplumé, moins de 1,9 kg", w:"Moins de 1,9 kg", price:3500, unit:"pièce", tag:"Poulet de chair", tiered:false, desc:"Poulet de chair déplumé, de moins de 1,9 kg, vendu à la pièce." },
+  { id:"poulet40", cat:"vif", name:"Poulet de chair déplumé, 1,9 kg et plus", w:"1,9 kg et plus", price:4000, unit:"pièce", tag:"Poulet de chair", tiered:false, desc:"Poulet de chair déplumé, de 1,9 kg et plus, vendu à la pièce." }
 ];
 const TIERS = (window.APP_CONFIG.TIERS || []).slice().sort((a,b)=>a.min-b.min);
 let ZONES = [
@@ -478,7 +525,7 @@ function renderGrid(){
     const q = qty(p.id), u = unitPrice(p,q);
     const ph = PHOTOS[p.id]
       ? '<div class="photo"><img src="'+PHOTOS[p.id]+'" alt="'+p.name+'" loading="lazy"></div>'
-      : '<div class="photo"><div class="photo-empty" style="width:100%;height:100%"><div class="weight">'+p.w+'<small>quantité</small></div></div></div>';
+      : '<div class="photo"><div class="photo-empty" style="width:100%;height:100%"><div class="weight">'+p.w+'<small>'+fcfa(p.price)+' le poulet</small></div></div></div>';
     const ctl = q>0
       ? '<div class="stepper"><button type="button" data-dec="'+p.id+'" aria-label="Retirer un">&minus;</button><output aria-live="polite">'+q+'</output><button type="button" data-inc="'+p.id+'" aria-label="Ajouter un">+</button></div>'
       : '<button type="button" class="btn btn-primary btn-sm" data-add="'+p.id+'">Ajouter</button>';
@@ -500,7 +547,7 @@ function renderCart(){
     const u = unitPrice(p,qty(p.id));
     return '<div class="line"><div><div class="n">'+p.name+'</div><div class="u">'+fcfa(u)+' / '+p.unit+(u<p.price?' (prix remisé)':'')+'</div></div><div class="t">'+fcfa(lineTotal(p))+'</div><div class="stepper"><button type="button" data-dec="'+p.id+'" aria-label="Retirer un">&minus;</button><output>'+qty(p.id)+'</output><button type="button" data-inc="'+p.id+'" aria-label="Ajouter un">+</button></div><div></div></div>';
   }).join("");
-  list.forEach(p=>{ const t = nextTier(p,qty(p.id)); if(t) html += '<p class="hint">Plus que '+(t.min-qty(p.id))+' poulet'+(t.min-qty(p.id)>1?'s':'')+' pour passer à '+fcfa(t.price)+' l\'unité.</p>'; });
+  list.forEach(p=>{ const t = nextTier(p,qty(p.id)); if(t) html += '<p class="hint">Plus que '+(t.min-qty(p.id))+' poulet'+(t.min-qty(p.id)>1?'s':'')+' ('+p.w.toLowerCase()+') pour passer à '+fcfa(t.price)+' l\'unité.</p>'; });
   $("lines").innerHTML = list.length ? html : '<div class="empty"><strong>Votre commande est vide</strong>Ajoutez des poulets depuis le catalogue pour la préparer.</div>';
   $("offer").hidden = !list.length;
   $("offer-box").hidden = !offerOn;
@@ -518,7 +565,7 @@ function renderCart(){
 }
 
 function buildMessage(){
-  const lines = items().map(p=>"- "+qty(p.id)+" x "+p.name+" à "+fcfa(unitPrice(p,qty(p.id)))+" : "+fcfa(lineTotal(p)));
+  const lines = items().map(p=>"- "+qty(p.id)+" x "+p.name+" à "+fcfa(p.price)+(unitPrice(p,qty(p.id))<p.price?" (prix remisé : "+fcfa(unitPrice(p,qty(p.id)))+" l'unité)":"")+" : "+fcfa(lineTotal(p)));
   const offer = offerOn && offerValue()>0;
   let m = "Bonjour Rona Poulets, je souhaite passer commande"+(offer?" avec une proposition de prix":"")+" :\n"+lines.join("\n");
   m += "\n\nTotal des poulets : "+fcfa(subtotal());
@@ -592,7 +639,20 @@ if("serviceWorker" in navigator && location.protocol === "https:"){ window.addEv
 })();
 
 function render(){ renderGrid(); renderCart(); }
-function openCart(){ $("overlay").hidden=false; $("drawer").hidden=false; $("f-name").focus({preventScroll:true}); }
+function renderMenuProducts(){
+  const chev = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  $("menu-products").innerHTML = PRODUCTS.map(p=>'<a class="m-card" href="#catalogue" data-close><span>Poulet de chair déplumé<small>'+p.w+' · '+fcfa(p.price)+'</small></span>'+chev+'</a>').join("");
+}
+function setMenu(open){
+  $("menu-drawer").hidden = !open; $("menu-overlay").hidden = !open;
+  $("menu-btn").setAttribute("aria-expanded", String(open));
+  if(open) $("menu-close").focus({preventScroll:true}); else if($("menu-btn").offsetParent) $("menu-btn").focus({preventScroll:true});
+}
+$("menu-btn").addEventListener("click", ()=>setMenu(true));
+$("menu-close").addEventListener("click", ()=>setMenu(false));
+$("menu-overlay").addEventListener("click", ()=>setMenu(false));
+$("menu-drawer").addEventListener("click", e=>{ if(e.target.closest("[data-close]")) setMenu(false); });
+function openCart(){ setMenu(false); $("overlay").hidden=false; $("drawer").hidden=false; $("f-name").focus({preventScroll:true}); }
 function closeCart(){ $("overlay").hidden=true; $("drawer").hidden=true; const b = $("open-cart2").offsetParent ? $("open-cart2") : $("open-cart"); b.focus(); }
 
 document.addEventListener("click", e=>{
@@ -608,7 +668,7 @@ document.addEventListener("click", e=>{
   else if(t.id==="send"){ e.preventDefault(); submitOrder(); }
 });
 $("overlay").addEventListener("click", closeCart);
-document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("drawer").hidden) closeCart(); });
+document.addEventListener("keydown", e=>{ if(e.key!=="Escape") return; if(!$("drawer").hidden) closeCart(); else if(!$("menu-drawer").hidden) setMenu(false); });
 $("f-pay").addEventListener("change", ()=>{ $("pay-hint").hidden = $("f-pay").value !== "Wave"; });
 ["f-name","f-phone","f-zone","f-address","f-date","f-slot","f-pay","f-note","f-offer"].forEach(id=>{
   $(id).addEventListener("input", ()=>{ $("msg").textContent=""; renderCart(); });
@@ -621,8 +681,12 @@ $("f-pay").addEventListener("change", ()=>{ $("pay-hint").hidden = $("f-pay").va
   $("f-date").min = iso;
   $("wa-contact").href = "https://wa.me/"+WHATSAPP;
   $("nav-wa").href = "https://wa.me/"+WHATSAPP;
+  $("menu-wa").href = "https://wa.me/"+WHATSAPP;
+  $("menu-call").href = "tel:+"+WHATSAPP;
+  $("menu-call-text").textContent = "Appeler le "+PHONE_TEXT.replace("+221 ","");
+  renderMenuProducts();
   $("phone-text").textContent = PHONE_TEXT;
-  if(TIERS.length) $("hero-price").textContent = fcfa(PRODUCTS[0].price)+" le poulet, moins cher dès "+TIERS[0].min+" poulets";
+  $("hero-price").textContent = PRODUCTS.map(p=>fcfa(p.price)+" ("+p.w.toLowerCase()+")").join(" ou ")+" le poulet";
   renderHero(); renderFilters(); renderZones(); render();
 })();
 </script>

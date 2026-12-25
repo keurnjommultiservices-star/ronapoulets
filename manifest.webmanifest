@@ -1,7 +1,7 @@
 {
   "name": "Rona Poulets",
   "short_name": "Rona Poulets",
-  "description": "Commandez vos poulets de chair, livraison dans toutes les zones.",
+  "description": "Commandez vos poulets de chair déplumés à 3 500 FCFA (moins de 1,9 kg) ou 4 000 FCFA (1,9 kg et plus), livraison dans toutes les zones.",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",
