@@ -47,7 +47,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:0}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--font);-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -81,7 +81,8 @@ a{color:inherit}
 .count{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--accent-ink);color:var(--accent);font-size:.8rem;font-weight:700;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
 
 /* sections */
-section{padding-block:2.25rem}
+section{--sp:2.25rem;padding-block:var(--sp)}
+section[id]:not(.hero){scroll-margin-top:calc(26px - var(--sp))}
 .section-head{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1.25rem;max-width:62ch}
 .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
 h2{font-size:clamp(1.55rem,3.2vw,2.1rem)}
@@ -212,7 +213,7 @@ footer a:hover{color:var(--fg)}
   .hero-photo .photo{aspect-ratio:16/9}
 }
 @media (max-width:560px){
-  section{padding-block:1.6rem}
+  section{--sp:1.6rem}
   .hero{padding-block:1.25rem}
   .grid{grid-template-columns:minmax(0,1fr)}
   .two{grid-template-columns:1fr}
@@ -691,6 +692,13 @@ $("f-pay").addEventListener("change", ()=>{ $("pay-hint").hidden = $("f-pay").va
   $("phone-text").textContent = PHONE_TEXT;
   $("hero-price").textContent = PRODUCTS.map(p=>fcfa(p.price)+" ("+p.w.toLowerCase()+")").join(" ou ")+" le poulet";
   renderHero(); renderFilters(); renderZones(); render();
+})();
+
+// Ancres : la section se place juste sous l'en-tête, titre visible
+(function(){
+  const h=document.querySelector(".site-header"); if(!h) return;
+  const set=()=>{ document.documentElement.style.scrollPaddingTop=Math.max(h.offsetHeight-14,0)+"px"; };
+  set(); addEventListener("resize",set); addEventListener("load",set);
 })();
 </script>
 </body>
